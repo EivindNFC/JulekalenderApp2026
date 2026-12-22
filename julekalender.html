@@ -216,14 +216,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <script>
 {
 /* ======== INNHOLD: topper og gåter (rediger her eller i Arrangør-visningen) ======== */
-const CFG_VERSION=13;
-const DEFAULT={v:13,
+const CFG_VERSION=14;
+const DEFAULT={v:14,
  /* hemmelig beskjed: én bokstav for hver fullført luke (helst 24 bokstaver) */
  secret:"HA EN RIKTIG GOD JUL PÅ TOPPEN",
  /* hilsen som vises i finalen på julaften */
  finale:"Go hjul maMa🎄 æ hÅbåj du fåJ en vældi fion juLeafTen⭐️ klÆm foa soPhiA🐶",
  /* dagens oppdrag, ett per luke */
- missions:["Rop «God jul!» ut over utsikten fra en av toppene.", "Finn en fin kongle og ta den med hjem som julepynt.", "Ta et bilde av dagens utsikt fra Lille Ravnås.", "Finn en stein som ligner et hjerte.", "Nynn en julesang hele veien opp den siste bakken.", "Si «god jul» til tre personer du møter på tur i dag.", "Finn noe grønt, noe rødt og noe hvitt i naturen.", "Ta en selfie med det rareste treet du ser i dag.", "Tell hvor mange båter du ser fra Gleodden.", "Ta med termos og drikk noe varmt på en av toppene.", "Se etter spor etter et dyr. Hvilket dyr tror du det var?", "Stå helt stille i ett minutt på en topp og lytt. Hvor mange ulike lyder hører du?", "Luciadagen: ta med en lussekatt og spis den på en av toppene.", "Lag et hjerte av kvister og ta et bilde av det.", "Send et bilde fra en topp til noen du er glad i.", "Gi utsikten på hver topp et terningkast. Hvilken vinner i dag?", "Velg en sti du aldri har gått før til en av toppene.", "Plukk med deg tre biter søppel på turen.", "Ta ti knebøy på toppen av Trollkjerringhei.", "Finn et sted der du ser både byen og sjøen, og ta et panoramabilde.", "Vintersolverv: gå en av toppene med hodelykt i mørket hvis du kjenner stien godt.", "Ta med en venn til en av toppene i dag.", "Lillejulaften: ta med pepperkaker og del dem med noen på tur.", "Julaften: stopp opp på den siste toppen og tenk på årets beste tur."],
+ missions:["Rop «God jul!» ut over utsikten fra en av toppene.", "Finn en fin kongle og ta den med hjem som julepynt.", "Ta et bilde av dagens utsikt fra Lille Ravnås.", "Finn en stein som ligner et hjerte.", "Nynn en julesang hele veien opp den siste bakken.", "Si «god jul» til tre personer du møter på tur i dag.", "Finn noe grønt, noe rødt og noe hvitt i naturen.", "Ta en selfie med det rareste treet du ser i dag.", "Tell hvor mange båter du ser fra Gleodden.", "Ta med termos og drikk noe varmt på en av toppene.", "Se etter spor etter et dyr. Hvilket dyr tror du det var?", "Stå helt stille i ett minutt på en topp og lytt. Hvor mange ulike lyder hører du?", "Luciadagen: ta med en lussekatt og spis den på en av toppene.", "Lag et hjerte av kvister og ta et bilde av det.", "Send et bilde fra en topp til noen du er glad i.", "Gi utsikten på hver topp et terningkast. Hvilken vinner i dag?", "Velg en sti du aldri har gått før til en av toppene.", "Plukk med deg tre biter søppel på turen.", "Ta ti knebøy på toppen av Trollkjerringhei.", "Finn et sted der du ser både byen og sjøen, og ta et panoramabilde.", "Vintersolverv: gå en av toppene med hodelykt i mørket hvis du kjenner stien godt.", "Gi Sophia en ekstra koseøkt nå som det er jul.", "Lillejulaften: ta med pepperkaker og del dem med noen på tur.", "Julaften: stopp opp på den siste toppen og tenk på årets beste tur."],
  peaks:[
   {id:'g',name:'Gleodden',lat:58.145741,lng:8.034310,radius:50},
   {id:'t',name:'Trollkjerringhei',lat:58.144344,lng:8.020810,radius:50},
@@ -242,7 +242,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 function fillCfg(c){if(!Array.isArray(c.missions)||c.missions.length!==24)c.missions=clone(DEFAULT.missions);if(typeof c.secret!=='string')c.secret=DEFAULT.secret;if(typeof c.finale!=='string')c.finale=DEFAULT.finale;return c}
 let cfg=store.get('tk_cfg',null);if(!cfg||!Array.isArray(cfg.days)||cfg.days.length!==24)cfg=clone(DEFAULT);
 /* ny versjon av innholdet erstatter det som er lagret på telefonen */
-if(cfg.v!==CFG_VERSION){if((cfg.v||0)<3)cfg=clone(DEFAULT);if((cfg.v||0)<10)cfg.finale=DEFAULT.finale;if((cfg.v||0)<11)cfg.secret=DEFAULT.secret;if((cfg.v||0)<13)cfg.peaks.forEach(p=>p.radius=50);if((cfg.v||0)<12)cfg.days=clone(DEFAULT.days);fillCfg(cfg);cfg.v=CFG_VERSION;store.set('tk_cfg',cfg)}
+if(cfg.v!==CFG_VERSION){if((cfg.v||0)<3)cfg=clone(DEFAULT);if((cfg.v||0)<10)cfg.finale=DEFAULT.finale;if((cfg.v||0)<11)cfg.secret=DEFAULT.secret;if((cfg.v||0)<13)cfg.peaks.forEach(p=>p.radius=50);if((cfg.v||0)<12)cfg.days=clone(DEFAULT.days);fillCfg(cfg);if((cfg.v||0)<14)cfg.missions[21]=DEFAULT.missions[21];cfg.v=CFG_VERSION;store.set('tk_cfg',cfg)}
 let prog=store.get('tk_prog',{});   /* prog[day][peakId] = {in:time, ok:time} */
 let testOpen=store.get('tk_test',false);
 /* Arrangør-knappen vises bare på telefoner som har åpnet lenken med #arrangor */
