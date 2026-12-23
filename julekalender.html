@@ -216,12 +216,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <script>
 {
 /* ======== INNHOLD: topper og gåter (rediger her eller i Arrangør-visningen) ======== */
-const CFG_VERSION=15;
-const DEFAULT={v:15,
+const CFG_VERSION=16;
+const DEFAULT={v:16,
  /* hemmelig beskjed: én bokstav for hver fullført luke (helst 24 bokstaver) */
  secret:"HA EN RIKTIG GOD JUL PÅ TOPPEN",
  /* hilsen som vises i finalen på julaften */
- finale:"Go hjul maMa🎄 æ hÅbåj du fåJ en vældi fion juLeafTen⭐️ pOtanE dinØ hao gÅt mAngE miL i åR. dU finÅr en poEmie bAk hUsi. klÆm foa soPhiA🐶",
+ finale:"Go hjul maMa🎄 æ hÅbåj du fåJ en vældi fion juLeafTen⭐️ dU finÅr en poEmie bAk hUsi. klÆm foa soPhiA🐶",
  /* dagens oppdrag, ett per luke */
  missions:["Rop «God jul!» ut over utsikten fra en av toppene.", "Finn en fin kongle og ta den med hjem som julepynt.", "Ta et bilde av dagens utsikt fra Lille Ravnås.", "Finn en stein som ligner et hjerte.", "Nynn en julesang hele veien opp den siste bakken.", "Si «god jul» til tre personer du møter på tur i dag.", "Finn noe grønt, noe rødt og noe hvitt i naturen.", "Ta en selfie med det rareste treet du ser i dag.", "Tell hvor mange båter du ser fra Gleodden.", "Ta med termos og drikk noe varmt på en av toppene.", "Se etter spor etter et dyr. Hvilket dyr tror du det var?", "Stå helt stille i ett minutt på en topp og lytt. Hvor mange ulike lyder hører du?", "Luciadagen: ta med en lussekatt og spis den på en av toppene.", "Lag et hjerte av kvister og ta et bilde av det.", "Send et bilde fra en topp til noen du er glad i.", "Gi utsikten på hver topp et terningkast. Hvilken vinner i dag?", "Velg en sti du aldri har gått før til en av toppene.", "Plukk med deg tre biter søppel på turen.", "Ta ti knebøy på toppen av Trollkjerringhei.", "Finn et sted der du ser både byen og sjøen, og ta et panoramabilde.", "Vintersolverv: gå en av toppene med hodelykt i mørket hvis du kjenner stien godt.", "Gi Sophia en ekstra koseøkt nå som det er jul.", "Lillejulaften: ta med ekstra snacks og gi til Sophia på en topp.", "Julaften: stopp opp på den siste toppen og tenk på årets beste tur."],
  peaks:[
@@ -242,7 +242,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 function fillCfg(c){if(!Array.isArray(c.missions)||c.missions.length!==24)c.missions=clone(DEFAULT.missions);if(typeof c.secret!=='string')c.secret=DEFAULT.secret;if(typeof c.finale!=='string')c.finale=DEFAULT.finale;return c}
 let cfg=store.get('tk_cfg',null);if(!cfg||!Array.isArray(cfg.days)||cfg.days.length!==24)cfg=clone(DEFAULT);
 /* ny versjon av innholdet erstatter det som er lagret på telefonen */
-if(cfg.v!==CFG_VERSION){if((cfg.v||0)<3)cfg=clone(DEFAULT);if((cfg.v||0)<10)cfg.finale=DEFAULT.finale;if((cfg.v||0)<11)cfg.secret=DEFAULT.secret;if((cfg.v||0)<13)cfg.peaks.forEach(p=>p.radius=50);if((cfg.v||0)<12)cfg.days=clone(DEFAULT.days);fillCfg(cfg);if((cfg.v||0)<14)cfg.missions[21]=DEFAULT.missions[21];if((cfg.v||0)<15){[21,22,23].forEach(i=>cfg.days[i][1]=clone(DEFAULT.days[i][1]));cfg.missions[22]=DEFAULT.missions[22];cfg.finale=DEFAULT.finale}cfg.v=CFG_VERSION;store.set('tk_cfg',cfg)}
+if(cfg.v!==CFG_VERSION){if((cfg.v||0)<3)cfg=clone(DEFAULT);if((cfg.v||0)<10)cfg.finale=DEFAULT.finale;if((cfg.v||0)<11)cfg.secret=DEFAULT.secret;if((cfg.v||0)<13)cfg.peaks.forEach(p=>p.radius=50);if((cfg.v||0)<12)cfg.days=clone(DEFAULT.days);fillCfg(cfg);if((cfg.v||0)<14)cfg.missions[21]=DEFAULT.missions[21];if((cfg.v||0)<15){[21,22,23].forEach(i=>cfg.days[i][1]=clone(DEFAULT.days[i][1]));cfg.missions[22]=DEFAULT.missions[22]}if((cfg.v||0)<16)cfg.finale=DEFAULT.finale;cfg.v=CFG_VERSION;store.set('tk_cfg',cfg)}
 let prog=store.get('tk_prog',{});   /* prog[day][peakId] = {in:time, ok:time} */
 let testOpen=store.get('tk_test',false);
 /* Arrangør-knappen vises bare på telefoner som har åpnet lenken med #arrangor */
@@ -356,7 +356,7 @@ function renderDay(){
     return `<div class="peak"><span class="num ${s.ok?'ok':''}">${s.ok?'✓':i+1}</span><div><div class="nm">${esc(p.name)}</div><div class="st">${esc(st)}</div></div>${btn}</div>`}).join('');
   const mi=cfg.missions[day-1],md=P.mission;
   $('#panel').innerHTML=`<div class="step">Luke ${day} · ${n} av ${cfg.peaks.length} topper løst${pos&&!sim?` · GPS ±${Math.round(pos.acc)} m`:''}</div>
-    ${day===24&&n===cfg.peaks.length?'<button class="pri finbtn" data-a="finale">★ Åpne julaftenoverraskelsen</button>':''}
+    ${day===24&&n===cfg.peaks.length?(finaleOpen()?'<button class="pri finbtn" data-a="finale">★ Åpne julaftenoverraskelsen</button>':'<button class="pri finbtn" disabled>★ Julaftenoverraskelsen åpner kl. 12:00</button>'):''}
     ${GAMES[day]?`<div class="bonus"><p><b>Bonusspill i dag${P.game?' · klart ★':''}</b>${esc(GAMES[day].name)}: ${esc(GAMES[day].txt)}</p><button class="pri" data-a="game">${P.game?'Spill igjen':'Spill'}</button></div>`:''}
     ${mi?`<div class="mission"><p><b>Dagens oppdrag${md?' · utført':''}</b>${esc(mi)}</p><button class="${md?'ghost':'pri'}" data-a="mission">${md?'Angre':'Utført'}</button></div>`:''}${rows}
     <div class="tools"><label><input type="checkbox" id="sim" ${sim?'checked':''}> Testmodus: trykk på kartet for å flytte deg</label></div>`;
@@ -365,7 +365,7 @@ function renderDay(){
 $('#panel').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const p=cfg.peaks.find(x=>x.id===b.dataset.p),P=dp(day);
   if(b.dataset.a==='game'){openGame(day);return}
-  if(b.dataset.a==='finale'){finale();return}
+  if(b.dataset.a==='finale'){if(finaleOpen())finale();return}
   if(b.dataset.a==='mission'){if(P.mission)delete P.mission;else{P.mission=Date.now();snow()}saveProg();renderDay();return}
   if(b.dataset.a==='in'){P[p.id]={in:Date.now()};saveProg();renderDay();openRiddle(p)}
   else openRiddle(p);
@@ -374,7 +374,7 @@ function openRiddle(p){
   const i=cfg.peaks.indexOf(p),[q,a,h]=cfg.days[day-1][i],P=dp(day),s=P[p.id]||{};
   const answers=String(a||'').split('|').map(norm).filter(Boolean);
   const done=()=>{s.ok=Date.now();P[p.id]=s;saveProg();closeModal();renderDay();
-    if(solvedCount(day)===cfg.peaks.length&&day===24){setTimeout(finale,400);return}
+    if(solvedCount(day)===cfg.peaks.length&&day===24){if(finaleOpen()){setTimeout(finale,400);return}snow();modal('<div class="star">★</div><h2>Alle toppene er løst!</h2><p>Julaftenoverraskelsen åpner kl. 12:00. Kom tilbake hit da.</p><div class="row"><button class="pri" data-x>Ok</button></div>',b=>{b.querySelector('[data-x]').onclick=closeModal});return}
     if(solvedCount(day)===cfg.peaks.length){snow();const li=dayLetter(day),ch=li>=0?secretLetters()[li]:'';
       modal(`${ch?`<p class="step" style="text-align:center">Ny bokstav i den hemmelige beskjeden</p><div class="newletter">${esc(ch)}</div>`:'<div class="star">★</div>'}<h2>Luke ${day} er fullført!</h2><p>Alle tre toppene er løst. Godt gått!${ch?' Se kalenderen for å se hvor bokstaven hører hjemme.':''}</p><div class="row"><button class="ghost" data-x>Bli her</button><button class="pri" id="tocal">Til kalenderen</button></div>`,
       b=>{b.querySelector('[data-x]').onclick=closeModal;b.querySelector('#tocal').onclick=goHome})}};
@@ -482,6 +482,9 @@ function gSlide(box,g,won){
 
 
 /* ======== julaften: stor finale når luke 24 er fullført ======== */
+/* finalen kan først åpnes kl. 12:00 på julaften */
+function finaleOpen(){const t=new Date();return t.getMonth()!==11||t.getDate()>24||(t.getDate()===24&&t.getHours()>=12)}
+{const t=new Date(),noon=new Date(t.getFullYear(),11,24,12,0,5)-t;if(noon>0&&noon<2147483647)setTimeout(renderDay,noon)}
 let fwRun=null;
 function fireworks(){const c=$('#fw');let x=null;try{x=c.getContext('2d')}catch(e){}if(!x)return ()=>{};let W,H,parts=[],next=0,alive=true;
   const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
